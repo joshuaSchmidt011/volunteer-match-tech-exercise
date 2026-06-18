@@ -9,17 +9,29 @@ body {
   color: #102033;
 }
 
+button,
+input,
+textarea {
+  font: inherit;
+}
+
 .page {
   max-width: 1100px;
   margin: 0 auto;
   padding: 40px 24px;
 }
 
-.hero {
+.hero,
+.panel,
+.card,
+.database-note {
   background: white;
-  padding: 32px;
   border-radius: 18px;
   box-shadow: 0 8px 24px rgba(16, 32, 51, 0.08);
+}
+
+.hero {
+  padding: 32px;
   margin-bottom: 28px;
 }
 
@@ -40,6 +52,76 @@ h2 {
   margin-top: 0;
 }
 
+.panel {
+  padding: 28px;
+  margin-bottom: 28px;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: bold;
+}
+
+input,
+textarea {
+  border: 1px solid #cfded8;
+  border-radius: 10px;
+  padding: 12px;
+  background: #fbfdfc;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.button-row {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  background: #16805b;
+  color: white;
+  padding: 11px 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.secondary {
+  background: #5d6b78;
+}
+
+.danger {
+  background: #b83333;
+}
+
+.message {
+  margin-bottom: 0;
+  color: #16805b;
+  font-weight: bold;
+}
+
 .section {
   margin-bottom: 28px;
 }
@@ -51,11 +133,8 @@ h2 {
 }
 
 .card {
-  background: white;
   padding: 22px;
-  border-radius: 14px;
   border: 1px solid #dce8e2;
-  box-shadow: 0 4px 14px rgba(16, 32, 51, 0.06);
 }
 
 .card h3 {
@@ -67,10 +146,25 @@ h2 {
   font-weight: bold;
 }
 
-.map-placeholder {
+.card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.database-note {
   background: #e7f5ee;
   border: 2px dashed #16805b;
   padding: 28px;
-  border-radius: 18px;
   text-align: center;
+}
+
+@media (max-width: 720px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
 }
